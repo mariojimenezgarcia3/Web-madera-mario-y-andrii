@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMadera | Macetas y Cajas de Madera Artesanales</title>
+    <style>
+        /* Estilos Globales */
+        :root {
+            --primary: #4A7C59;
+            --primary-dark: #365B41;
+            --secondary: #8B5A2B;
+            --secondary-light: #D2B48C;
+            --background: #FAF7F2;
+            --text-dark: #2F3E46;
+            --text-light: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --border: #E5E0D8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Barra de Navegación */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Sección Hero */
+        .hero {
+            background: linear-gradient(rgba(74, 124, 89, 0.1), rgba(139, 90, 43, 0.1)), url('20260608_083313.jpg') no-repeat center center/cover;
+            padding: 100px 20px;
+            text-align: center;
+            background-blend-mode: overlay;
+            background-color: #E5EBE6;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Secciones Generales */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 10px auto 0;
+        }
+
+        /* Quiénes Somos */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        /* Catálogo de Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 200px;
+            background-color: #E5E0D8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7F8C8D;
+            font-style: italic;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--secondary);
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* Metodología P.R.P tic */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .step-num {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Galería de Proceso */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-desc {
+            padding: 15px;
+            font-size: 14px;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                🌱 EcoMadera
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#proceso">Metodología</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Macetas y Cajas de Madera con Propósito</h1>
+            <p>Diseño artesanal, sostenibilidad y amor por la naturaleza. Creamos soportes perfectos para tus plantas utilizando procesos eficientes y maderas recuperadas.</p>
+            <a href="#productos" class="btn">Ver Catálogo</a>
+        </div>
+    </section>
+
+    <section id="nosotros" class="container">
+        <h2>Quiénes Somos</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p><strong>EcoMadera</strong> es una empresa dedicada al diseño y fabricación artesanal de jardineras, macetas y cajas organizadoras de madera. Nacimos con el firme propósito de reconectar los hogares urbanos con la naturaleza de una manera sostenible y estética.</p>
+                <p>Creemos en la economía circular; por ello, gran parte de nuestra materia prima proviene de madera recuperada y tratada de manera ecológica para garantizar una alta durabilidad en exteriores e interiores, resistiendo la humedad y el paso del tiempo.</p>
+                <p>Nuestra seña de identidad es el cuidado del detalle, combinando técnicas de carpintería tradicional con una metodología de optimización técnica moderna.</p>
+            </div>
+            <div class="about-image">
+                <div class="gallery-item">
+                    <img src="20260605_141725.jpg" alt="Equipo EcoMadera en el taller">
+                    <div class="gallery-desc">Nuestro equipo artesano supervisando los ensambles y la calidad estructural en el taller de fabricación.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="productos" class="container">
+        <h2>Nuestros Productos</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('20260608_083313.jpg');"></div>
+                <div class="product-info">
+                    <div class="product-title">Jardinera Rústica "Huerto Urbano"</div>
+                    <p>Maceta alargada de madera maciza recuperada, ideal para cultivar hortalizas aromáticas o flores en balcones y terrazas. Incluye agujeros de drenaje óptimos.</p>
+                    <div class="product-price">24,99 €</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img" style="background-color: #D2B48C; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 50px;">📦</div>
+                <div class="product-info">
+                    <div class="product-title">Caja Organizadora "Vintage"</div>
+                    <p>Perfecta para el almacenamiento interior o como soporte decorativo. Acabado natural envejecido que resalta las vetas únicas de la madera.</p>
+                    <div class="product-price">18,50 €</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img" style="background-color: #A3B19B; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 50px;">🪴</div>
+                <div class="product-info">
+                    <div class="product-title">Cubo Modular "Aura"</div>
+                    <p>Macetero cúbico diseñado para plantas de interior medianas. Su estructura reforzada protege las raíces de los cambios bruscos de temperatura.</p>
+                    <div class="product-price">14,95 €</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proceso" class="container">
+        <h2>Forma de Trabajo: Método P.R.P tic</h2>
+        <p style="text-align: center; max-width: 700px; margin: -20px auto 40px; color: #666;">
+            Garantizamos la máxima excelencia aplicando rigurosamente nuestro proceso de diseño y producción de 10 pasos:
+        </p>
+        <div class="process-steps">
+            <div class="step-card"><div class="step-num">1</div><div class="step-title">Detectar problemas</div><p style="font-size: 13px; color:#555;">Analizamos necesidades de espacio, humedad y drenaje.</p></div>
+            <div class="step-card"><div class="step-num">2</div><div class="step-title">Buscar información</div><p style="font-size: 13px; color:#555;">Estudiamos maderas idóneas y tratamientos ecológicos.</p></div>
+            <div class="step-card"><div class="step-num">3</div><div class="step-title">Soluciones posibles</div><p style="font-size: 13px; color:#555;">Realizamos bocetos previos y alternativas formales.</p></div>
+            <div class="step-card"><div class="step-num">4</div><div class="step-title">Elegir</div><p style="font-size: 13px; color:#555;">Seleccionamos el diseño más eficiente y sostenible.</p></div>
+            <div class="step-card"><div class="step-num">5</div><div class="step-title">Diseñar</div><p style="font-size: 13px; color:#555;">Desarrollamos los planos de despiece con medidas exactas.</p></div>
+            <div class="step-card"><div class="step-num">6</div><div class="step-title">Preparar</div><p style="font-size: 13px; color:#555;">Alistamos los listones de madera y herramientas de corte.</p></div>
+            <div class="step-card"><div class="step-num">7</div><div class="step-title">Construir</div><p style="font-size: 13px; color:#555;">Aserrado, lijado, ensamblaje y fijación de los paneles.</p></div>
+            <div class="step-card"><div class="step-num">8</div><div class="step-title">Comprobar</div><p style="font-size: 13px; color:#555;">Control de calidad, solidez estructural y drenajes.</p></div>
+            <div class="step-card"><div class="step-num">9</div><div class="step-title">Presentar</div><p style="font-size: 13px; color:#555;">Evaluación estética final y preparación comercial.</p></div>
+            <div class="step-card"><div class="step-num">10</div><div class="step-title">Elaborar memoria</div><p style="font-size: 13px; color:#555;">Documentación técnica del proyecto para trazabilidad.</p></div>
+        </div>
+    </section>
+
+    <section id="galeria" class="container">
+        <h2>El Proceso en Imágenes</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="20260605_134708.jpg" alt="Fijación y marcado">
+                <div class="gallery-desc"><strong>Fijación y Marcado:</strong> Sujeción de los listones con sargentos para garantizar precisión milimétrica en las líneas de corte.</div>
+            </div>
+            <div class="gallery-item">
+                <img src="20260605_134713.jpg" alt="Aserrado artesanal">
+                <div class="gallery-desc"><strong>Aserrado:</strong> Uso de sierra de costilla profesional para un corte limpio de los paneles laterales y del fondo de la maceta.</div>
+            </div>
+            <div class="gallery-item">
+                <img src="20260608_083331.jpg" alt="Fijación y ensamblaje">
+                <div class="gallery-desc"><strong>Ensamblaje Mecánico:</strong> Unión firme de los laterales mediante tornillos autorroscantes para máxima resistencia estructural.</div>
+            </div>
+            <div class="gallery-item">
+                <img src="20260608_083313.jpg" alt="Producto Terminado">
+                <div class="gallery-desc"><strong>Producto Terminado:</strong> Nuestra Jardinera Rústica lista, con canales internos alineados y perforaciones de drenaje testadas.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 EcoMadera S.L. Todos los derechos reservados.</p>
+        <p>Diseñado bajo la metodología de proyectos P.R.P tic.</p>
+    </footer>
+
+</body>
+</html>
